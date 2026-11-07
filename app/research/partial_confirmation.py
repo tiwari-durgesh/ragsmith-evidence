@@ -25,6 +25,13 @@ TARGET = {
     "evaluation": (6, {"full": 12, "partial": 9, "missing": 5}),
 }
 STREAM = {"development": "development", "evaluation": "stage1"}
+REPLACEMENT_RULE = {
+    "pool": "confirmed pre-frozen reserves from the same role's frozen excerpt groups only",
+    "priority": "first jointly feasible replacements in the frozen seed-1729 role order",
+    "keep": "confirmed nominations, frozen roles, quotas, five-per-group cap and no fact reuse",
+    "unsure": "not confirmed; unresolved items cannot fill a quota",
+    "shortfall": "stop if no jointly feasible confirmed replacement exists; no redraw or role swap",
+}
 SESSION_SECONDS = 2 * 3600
 TOTAL_SECONDS = 4 * 3600
 ROOT = Path(__file__).resolve().parents[2]
@@ -169,7 +176,8 @@ def reserve(groups, candidates, *, max_nodes=1_000_000):
                     if not capacity(dg, eg, dp + ep, df | ef):
                         continue
                     result = {"seed": SEED, "provisional": True, "study_selection": False,
-                              "source_inventory_sha256": digest([groups, candidates]), "roles": {}}
+                              "source_inventory_sha256": digest([groups, candidates]),
+                              "replacement_rule": REPLACEMENT_RULE, "roles": {}}
                     for role, gs, part in (("development", dg, dp), ("evaluation", eg, ep)):
                         ids = [c["draft_id"] for c in part]
                         result["roles"][role] = {"groups": list(gs), "nominations": ids, "reserves": [

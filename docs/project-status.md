@@ -37,6 +37,12 @@ no question independence, leakage-free partitions, inferential superiority or
 generalization claims are permitted. Findings will be descriptive on the declared
 scope, conditional on the fixed answerer and manually supplied requirements.
 
+Under the adopted natural-study design, the recorded missing capacity comes
+from **one excerpt group per role**: all five evaluation missing cases would
+share one group, and all three development missing cases another. Report this
+concentration with any results. It supports a descriptive comparison on the
+checked excerpts, not coverage of missing-question behavior across reports.
+
 The runner confidence threshold is **unset**, with no confidence decision. Its
 synthetic numeric test thresholds do not calibrate anything. The older API's
 optional local-model demo constant is uncalibrated and separate from this runner.

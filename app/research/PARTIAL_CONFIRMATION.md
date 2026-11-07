@@ -34,6 +34,16 @@ seed-1729 source-screen order, up to twelve drafts. Keep coordinator files out
 of the review session. In the CSV, enter `confirm`, `reject` or `unsure`, a
 one-line reason and any source anchor; leave unfinished rows blank.
 
+The hashed reservation fixes replacement policy before review. Keep confirmed
+nominations and the existing roles. Replace a failed nomination only with a
+confirmed, pre-frozen reserve from the same role's frozen excerpt group pool.
+Use the first jointly feasible set in the frozen seed-1729 `development` or
+`stage1` order, preserving quotas, fact uniqueness and the group cap. An `unsure`
+item does not fill a quota unless resolved and confirmed under the same rules.
+If no such replacement exists, stop and report the shortfall. Do not add groups,
+swap roles or redraw. The current freeze has no eligible in-pool reserves, so
+any final unconfirmed nomination blocks the required mix.
+
 To record active confirmation time, replace `<private-folder>` with the ignored
 output folder for a released session:
 
