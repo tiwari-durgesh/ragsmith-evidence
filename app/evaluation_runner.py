@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.checked_service import validate_table
 from app.contracts import AskRequest
 from app.runtime import INPUT_BUDGET, Packed, pack
+from app.research.periods import legacy_annual_period
 from app.service import present
 from ragsmith.evidence.models import Evidence
 from ragsmith.qa import MetricAssertion
@@ -84,6 +85,9 @@ def verify_candidates(request: LookupQuestion, evidence: list[Evidence], candida
     for requirement, candidate in zip(request.requirements, candidates):
         if not candidate.value.strip():
             result = SufficiencyResult(requirement.requirement_id, "unverified", [], "Generation failed to return a value")
+        elif not legacy_annual_period(requirement):
+            result = SufficiencyResult(requirement.requirement_id, "unverified", [],
+                                       "The fixed year-only verifier cannot certify the requested period")
         else:
             scope = requirement.scope(evidence)
             result = aggregate_judgments(requirement.requirement_id, [verify_metric_value(
@@ -144,6 +148,7 @@ def run_prepared(prepared: Prepared, answerer: Answerer, *, threshold: float | L
                      for eid in candidate.citations for e in [known[eid]]]
         raw_answers.append({"requirement_id": requirement.requirement_id, "metric": requirement.metric,
                             "year": requirement.year, "value": candidate.value,
+                            **({"period": requirement.period} if getattr(requirement, "period", None) else {}),
                             "confidence": candidate.confidence, "citations": citations})
     def decision(answers):
         return "full" if len(answers) == len(request.requirements) else "partial" if answers else "abstain"

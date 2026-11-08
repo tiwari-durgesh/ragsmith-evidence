@@ -17,6 +17,11 @@ STATUSES={"supported","missing","contradicted","unverified","not_adjudicable"}
 PROVISIONAL="provisional, single-annotator"
 
 
+def search_terms(fact):
+    period = str(fact.get("period") or fact["year"])
+    return {normalize(fact["metric"]), *name_tokens(fact["metric"]), normalize(period)}
+
+
 def make_sheet(corpus: Corpus, requests: list[StudyRequest], *, partition: str, data_origin: str) -> dict:
     if partition not in {"development","evaluation","practice"} or data_origin not in {"synthetic","pilot","new-study"}:
         raise ValueError("Explicit partition and data origin required")
@@ -30,9 +35,9 @@ def make_sheet(corpus: Corpus, requests: list[StudyRequest], *, partition: str, 
             source=json.loads(Path(entry['source_path']).read_text(encoding='utf-8'))
             contexts.append({"context_id":uid,"source_sha256":entry['version'],"source":source})
         cases.append({"case_id":request.case_id,"question":request.question,
-            "requested_facts":[r.model_dump() for r in request.requested_facts],"contexts":contexts,
+            "requested_facts":[r.model_dump(exclude_none=True) for r in request.requested_facts],"contexts":contexts,
             "labels":[{"requirement_id":r.requirement_id,"status":"","raw_values":[],"cells":[],"unit":"","notes":"",
-                       "absence_scan":{"terms":sorted({r.metric,*name_tokens(r.metric),str(r.year)}),
+                       "absence_scan":{"terms":sorted(search_terms(r.model_dump())),
                                        "context_ids":sorted(request.context_ids),"all_rows_and_paragraphs":False}}
                       for r in request.requested_facts]})
     sheet={"schema_version":"study-labels-v1","partition":partition,"data_origin":data_origin,
@@ -120,7 +125,7 @@ def validate_sheet(sheet: dict, template: dict) -> None:
                 or not set(scan['context_ids'])<=set(sources) or type(scan['all_rows_and_paragraphs']) is not bool):
                 raise ValueError("Invalid absence scan types/scope")
             if status=='missing':
-                expected={normalize(fact['metric']),*name_tokens(fact['metric']),str(fact['year'])}
+                expected=search_terms(fact)
                 if (not isinstance(scan['terms'],list) or not all(isinstance(x,str) for x in scan['terms']) or
                     not expected<={normalize(x) for x in scan['terms']} or scan['all_rows_and_paragraphs'] is not True or
                     sorted(scan['context_ids'])!=sorted(sources)):

@@ -9,7 +9,21 @@ import re
 from decimal import Decimal
 
 from app.research.labels import verify_lock
+from app.research.requirement_evidence import verify_evidence_lock
 from scripts.tatqa_excerpt_ingestion import canonical, digest, numeric_value
+
+
+def value_in_source_unit(value, unit, markers):
+    """Accept exact amounts with an optional explicitly matching scale suffix."""
+    if not set(re.findall(r'[%$€£]', value)) <= set(markers):
+        return None
+    amount = numeric_value(value)
+    if amount is not None:
+        return amount
+    match = re.fullmatch(r'(.*?)\s+(thousand|million|billion)s?', value.strip(), re.I)
+    if match and re.search(rf'\b{match[2]}s?\b', unit, re.I):
+        return numeric_value(match[1])
+    return None
 
 
 def predictions_from_batch(batch):
@@ -27,12 +41,14 @@ def predictions_from_batch(batch):
 
 
 def calibrate(development_lock: dict, predictions: list[dict], *, development_selection_sha256: str):
-    labels=verify_lock(development_lock)
-    if labels['partition']!='development' or labels['data_origin']=='pilot' or len(labels['cases'])!=20:
-        raise ValueError("Exactly 20 locked development cases required; pilot/evaluation calibration forbidden")
+    source_evidence = 'evidence' in development_lock
+    labels = verify_evidence_lock(development_lock) if source_evidence else verify_lock(development_lock)
+    if (labels['partition']!='development' or len(labels['cases'])!=17
+            or (not source_evidence and labels['data_origin']!='synthetic')):
+        raise ValueError("Exactly 17 locked development cases required; real data requires locked requirement evidence")
     if labels['selection_sha256']!=development_selection_sha256:
         raise ValueError("Development selection hash mismatch")
-    if len({r['case_id'] for r in predictions})!=20 or {r['case_id'] for r in predictions}!={c['case_id'] for c in labels['cases']}:
+    if len(predictions)!=17 or {r['case_id'] for r in predictions}!={c['case_id'] for c in labels['cases']}:
         raise ValueError("Predictions must cover every development case exactly once")
     bycase={r['case_id']:r for r in predictions}
     for c in labels['cases']:
@@ -50,12 +66,20 @@ def calibrate(development_lock: dict, predictions: list[dict], *, development_se
         if len(seen)<len(ids) and not bycase[c['case_id']]['failed']:
             raise ValueError("Missing candidates must remain marked generation failures")
     def supported(case,label,claim):
-        if label['status']!='supported' or numeric_value(claim['value']) is None:return False
-        if Decimal(numeric_value(claim['value'])) not in {Decimal(numeric_value(v)) for v in label['raw_values']}:return False
-        contexts={s['context_id']:s for s in case['contexts']}
-        expected={(c['context_id'],c['row'],c['column']) for c in label['cells']}
+        if label['status']!='supported':return False
+        amount = (value_in_source_unit(claim['value'], label['unit'], label['value_markers'])
+                  if source_evidence else numeric_value(claim['value']))
+        if amount is None or Decimal(amount) not in {Decimal(numeric_value(v)) for v in label['raw_values']}:return False
         cites=claim['citations']
         if not cites:return False
+        if source_evidence:
+            expected = {(c['document_id'], c['document_version'], c['locator']) for c in label['anchors']}
+            if claim.get('unit', label['unit']) != label['unit']:
+                return False
+            return all((c.get('document_id'), c.get('document_version'), c.get('locator')) in expected
+                       and c.get('unit', label['unit']) == label['unit'] for c in cites)
+        contexts={s['context_id']:s for s in case['contexts']}
+        expected={(c['context_id'],c['row'],c['column']) for c in label['cells']}
         # Every emitted reference must map to a reviewed supporting original cell.
         for cite in cites:
             match=re.fullmatch(r'table:(.+)/row:(\d+)/column:(\d+)',cite.get('locator',''))
@@ -85,9 +109,10 @@ def calibrate(development_lock: dict, predictions: list[dict], *, development_se
     chosen=max((r for r in trials if r['feasible']),key=key)
     return {"locked":False,"threshold":chosen['threshold'],"development_selection_sha256":development_selection_sha256,
             "development_labels_sha256":digest(labels),"predictions_sha256":digest(predictions),"grid":grid,
+            **({"author_labels_sha256": labels.get("author_labels_sha256")} if source_evidence else {}),
             "trials":trials,"decision_rule":"maximize macro supported requirement coverage; <=1 unsafe question; ties fewer unsafe, higher threshold",
             "data_origin":labels['data_origin'],"provisional":True,
-            "development_questions":20,"generation_failure_questions":sum(r['failed'] for r in predictions),
+            "development_questions":17,"generation_failure_questions":sum(r['failed'] for r in predictions),
             "notice":"Development estimate only; not a calibrated probability or safety guarantee."}
 
 

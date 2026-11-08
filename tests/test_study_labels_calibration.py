@@ -88,7 +88,7 @@ def test_degenerate_kappa_is_undefined_not_perfect_agreement_claim(tmp_path):
 
 
 def test_fixed_dev_grid_caps_unsafe_questions_and_prefers_higher_threshold(tmp_path):
-    corpus,template,sheet=fixture(tmp_path,20,'development')
+    corpus,template,sheet=fixture(tmp_path,17,'development')
     locked=lock_sheet(sheet,template,tmp_path/'labels.json');pred=predictions(corpus,sheet)
     for row in pred[:2]:row['claims'][0].update(value='999',confidence=.6)
     result=calibrate(locked,pred,development_selection_sha256=sheet['selection_sha256'])
@@ -101,7 +101,7 @@ def test_fixed_dev_grid_caps_unsafe_questions_and_prefers_higher_threshold(tmp_p
 
 
 def test_always_abstain_fallback_and_generation_failure_denominators(tmp_path):
-    corpus,template,sheet=fixture(tmp_path,20,'development')
+    corpus,template,sheet=fixture(tmp_path,17,'development')
     locked=lock_sheet(sheet,template,tmp_path/'labels.json');pred=predictions(corpus,sheet)
     for row in pred:
         for c in row['claims']:c.update(value='999',confidence=1.0)
@@ -109,19 +109,19 @@ def test_always_abstain_fallback_and_generation_failure_denominators(tmp_path):
     assert result['threshold']=='always_abstain'
     pred[0].update(claims=[],failed=True)
     result=calibrate(locked,pred,development_selection_sha256=sheet['selection_sha256'])
-    assert result['development_questions']==20 and result['generation_failure_questions']==1
+    assert result['development_questions']==17 and result['generation_failure_questions']==1
 
 
-@pytest.mark.parametrize('partition,origin,n', [('evaluation','synthetic',20),('development','pilot',20),('development','synthetic',19)])
+@pytest.mark.parametrize('partition,origin,n', [('evaluation','synthetic',17),('development','pilot',17),('development','synthetic',20)])
 def test_calibration_rejects_evaluation_pilot_or_wrong_size(tmp_path,partition,origin,n):
     corpus,template,sheet=fixture(tmp_path,n,partition,origin)
     locked=lock_sheet(sheet,template,tmp_path/'labels.json')
-    with pytest.raises(ValueError,match='20 locked development'):
+    with pytest.raises(ValueError,match='17 locked development'):
         calibrate(locked,predictions(corpus,sheet),development_selection_sha256=sheet['selection_sha256'])
 
 
 def test_calibration_rejects_nan_confidence_wrong_citation_and_missing_cases(tmp_path):
-    corpus,template,sheet=fixture(tmp_path,20,'development')
+    corpus,template,sheet=fixture(tmp_path,17,'development')
     locked=lock_sheet(sheet,template,tmp_path/'labels.json');pred=predictions(corpus,sheet)
     pred[0]['claims'][0]['confidence']=math.nan
     with pytest.raises(ValueError,match='confidence'):calibrate(locked,pred,development_selection_sha256=sheet['selection_sha256'])

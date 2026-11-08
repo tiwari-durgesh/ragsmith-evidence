@@ -17,11 +17,11 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.evaluation_runner import Answerer, Candidate, Prepared, run_prepared
-from app.models import RequestedFact
+from app.research.periods import StudyFact, retrieval_lookup
 from app.runtime import pack
 from ragsmith.core import connect
 from ragsmith.retrieval import RetrievalConfig, retrieve_question_evidence
-from ragsmith.value_lookup import LookupQuestion, MetricLookup
+from ragsmith.value_lookup import LookupQuestion
 from scripts.tatqa_excerpt_ingestion import adapt_table, canonical, digest
 
 LOG = logging.getLogger("ragsmith.study")
@@ -44,7 +44,7 @@ class StudyRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
     group_id: str = Field(min_length=1)
     context_ids: list[str] = Field(min_length=1)
-    requested_facts: list[RequestedFact] = Field(min_length=1, max_length=8)
+    requested_facts: list[StudyFact] = Field(min_length=1, max_length=8)
 
     @model_validator(mode="after")
     def unique(self):
@@ -119,8 +119,10 @@ def prepare_corpus(corpus: Corpus, payload: StudyRequest, answerer: Answerer) ->
             raise ValueError("Unknown context or scope crosses excerpt groups")
         scope.append(entry["document_id"])
     request = LookupQuestion(payload.case_id, payload.question, tuple(
-        MetricLookup(r.requirement_id, r.metric, r.year, tuple(sorted(scope))) for r in payload.requested_facts))
-    retrieved = retrieve_question_evidence(corpus.database, request, RetrievalConfig(8))
+        r.lookup(tuple(sorted(scope))) for r in payload.requested_facts))
+    retrieval_request = LookupQuestion(request.question_id, request.question, tuple(
+        retrieval_lookup(r) for r in request.requirements))
+    retrieved = retrieve_question_evidence(corpus.database, retrieval_request, RetrievalConfig(8))
     ranks = {}
     for query in retrieved.audit["queries"]:
         for hit in query["hits"]:
@@ -157,6 +159,7 @@ class GenerationCache:
     def key(self, corpus: Corpus, prepared: Prepared):
         return digest(["generation-cache-v1", self.identity, corpus.sha256, prepared.packed.audit,
                        [{"id": r.requirement_id, "metric": r.metric, "year": r.year,
+                         "period": getattr(r, "period", None),
                          "documents": list(r.document_ids)} for r in prepared.request.requirements]])
 
     def generate(self, corpus, prepared, answerer):

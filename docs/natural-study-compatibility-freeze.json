@@ -1,0 +1,91 @@
+{
+  "calibration_threshold": null,
+  "changed_code_and_synthetic_tests": {
+    "app/evaluation_runner.py": {
+      "git_blob_sha256": "b3d081913ef994d0fd6015a5cafb7ed741b6e4c85cdc21c15a8f660d3d96ddc4",
+      "tested_checkout_sha256": "87d6e42f0b9ea96a3128074e82ec2a14e7dd66694ef6c81f0c60943eea2cd089"
+    },
+    "app/research/calibration.py": {
+      "git_blob_sha256": "cfeca4caa2e2d7585f8773d264624aafaf4ed2bd5857eb589f88744cef3ba1da",
+      "tested_checkout_sha256": "cfeca4caa2e2d7585f8773d264624aafaf4ed2bd5857eb589f88744cef3ba1da"
+    },
+    "app/research/corpus_runner.py": {
+      "git_blob_sha256": "d9cdf2b437dcd4ac5d2303b35a95cac9d44da725c12abe27e83abfed312ac9bd",
+      "tested_checkout_sha256": "ec31f621b0ce41d71ecec39ff8dff504174872d5f4fdcd9daa905f432dbbfd12"
+    },
+    "app/research/development_labeling.py": {
+      "git_blob_sha256": "544f73f9db89f4d7d03e16fc4a3d1516e8d427068627a0a842309ab1ffb6d17d",
+      "tested_checkout_sha256": "544f73f9db89f4d7d03e16fc4a3d1516e8d427068627a0a842309ab1ffb6d17d"
+    },
+    "app/research/labels.py": {
+      "git_blob_sha256": "d318aa35a3273c513a3301ba509504d9978970a13f9ff0aa56c9afe1aa279019",
+      "tested_checkout_sha256": "d318aa35a3273c513a3301ba509504d9978970a13f9ff0aa56c9afe1aa279019"
+    },
+    "app/research/periods.py": {
+      "git_blob_sha256": "49060394a4a4806dc5063635d3f3e360d78c4ee888715738b018a92135b870bb",
+      "tested_checkout_sha256": "49060394a4a4806dc5063635d3f3e360d78c4ee888715738b018a92135b870bb"
+    },
+    "app/research/requirement_evidence.py": {
+      "git_blob_sha256": "63b5088f115632ab480d7021a498a866c53792527dcd2ff72516dde499d720e2",
+      "tested_checkout_sha256": "63b5088f115632ab480d7021a498a866c53792527dcd2ff72516dde499d720e2"
+    },
+    "app/runtime.py": {
+      "git_blob_sha256": "d74ba56b5a6a53ec3413ca3965d93c0010c1bba95d000ee7cc253d1802d20650",
+      "tested_checkout_sha256": "d74ba56b5a6a53ec3413ca3965d93c0010c1bba95d000ee7cc253d1802d20650"
+    },
+    "tests/test_research_compatibility.py": {
+      "git_blob_sha256": "bd8f146c67d24cc5eaf3053a24295470b485510e863148dfd367edd73d518be0",
+      "tested_checkout_sha256": "bd8f146c67d24cc5eaf3053a24295470b485510e863148dfd367edd73d518be0"
+    },
+    "tests/test_study_labels_calibration.py": {
+      "git_blob_sha256": "de53456be12c76180baa36f2261095c0632ea40b53546040cf980bb263032a2f",
+      "tested_checkout_sha256": "de53456be12c76180baa36f2261095c0632ea40b53546040cf980bb263032a2f"
+    }
+  },
+  "code_hash_basis": "SHA-256 of exact staged Git blob and exact tested checkout bytes",
+  "development": {
+    "author_judgments_needed": 0,
+    "author_labels_sha256": "a412ea55392017e89772258974c44d4bc2062fea3d061510682f7686dda8f74f",
+    "author_lock_sha256": "923a9d3db987d971ea7d8e1b01116144f8eb0f88124526f6b388c151dbcc3820",
+    "cases": 17,
+    "missing_requirements": 12,
+    "requirement_evidence_file_sha256": "ded9ed86176f66ff0e62b3fd6fe949fe883e2ce3d297287ff0f193b5908fcec6",
+    "requirement_evidence_payload_sha256": "8f28293a25ba2f3800ece06289d22343c0f814443228340d25bb89b6ab9b789b",
+    "selection_sha256": "c21917f8e7ccbd48ef7c2d4f5a4828494cbae46e275649e11786f8b1580c271b",
+    "source_packet_sha256": "d3635294cd37dfd4f8fd5240a8182d6514d454554a43c9a9426bdcbf427cfc2f",
+    "supported_locator_counts": {
+      "paragraph": 4,
+      "table": 18
+    },
+    "supported_requirements": 22
+  },
+  "evaluation_released": false,
+  "fixed_verifier_limit": "The scorer accepts exact source-bound prose citations. The unchanged graded verifier leaves prose and periods it cannot certify unverified.",
+  "full_suite": {
+    "passed": 768,
+    "warnings": 1
+  },
+  "future_freeze": [
+    "verified deployed runtime and dependency inventory",
+    "retrieval corpus and ordered request manifests",
+    "development cache and failures",
+    "threshold receipt"
+  ],
+  "recorded_runtime_artifact_sha256": {
+    "llama-server.exe": "f914f66e4886d3eb6dba76c0285a26d07b3943ac93152d72b470fe3d87ece41c",
+    "llama-tokenize.exe": "5126b4ed092a216b398d1487cbb3ae2a430bbce9e785f092b917719fcc06aa94",
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "schema": "natural-study-compatibility-freeze-v1",
+  "source_tree": "3261c6087757b9f3d9aed1166e264de45ac4f479",
+  "status": "compatibility and source-only development evidence frozen",
+  "synthetic_compatibility_tests_only": true,
+  "unchanged_input_code_and_specification_git_blob_sha256": {
+    "app/requirements-lock.txt": "587baf237e5a973258987418f0cc9501adb8bc393485aed78127432a60c43281",
+    "app/start_runtime.py": "ae6c65ccf02e65e8cecf159cc8bef15b0482ba058e8f7b82398939fda2aa5392",
+    "docs/preregistration-public-manifest.json": "10d30e95cbeea854a6ae4ebb6b67b2d9574592bb7fffe1b75ca7c5d7b5bbc2c8",
+    "pyproject.toml": "a92bf917e0cf82cf20f9a3cd306d228a7b4bfc86306c942dcd44519e507a1ed2",
+    "scripts/smoke_local_qwen.py": "be7bdb37ab0f670efdf7dd28a8e7eacfe1f5ef571c07f408f7b1defc5677ad75",
+    "scripts/tatqa_excerpt_ingestion.py": "194c38817c27cf58053f92d9d47cb61b0450d05a7c2ec0f95f5ca010b9f30e12"
+  }
+}
