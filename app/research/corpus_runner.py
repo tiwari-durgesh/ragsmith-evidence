@@ -18,6 +18,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.evaluation_runner import Answerer, Candidate, Prepared, run_prepared
+from app.decoding import completion_schema
 from app.research.periods import StudyFact, retrieval_lookup
 from app.runtime import pack
 from ragsmith.core import connect
@@ -158,7 +159,8 @@ class GenerationCache:
         self.hits = self.misses = 0
 
     def key(self, corpus: Corpus, prepared: Prepared):
-        return digest(["generation-cache-v1", self.identity, corpus.sha256, prepared.packed.audit,
+        return digest(["generation-cache-v2-json-schema", self.identity, corpus.sha256, prepared.packed.audit,
+                       digest(completion_schema(prepared.request, prepared.packed.evidence)),
                        [{"id": r.requirement_id, "metric": r.metric, "year": r.year,
                          "period": getattr(r, "period", None),
                          "documents": list(r.document_ids)} for r in prepared.request.requirements]])

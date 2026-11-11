@@ -9,6 +9,7 @@ from urllib.request import Request
 import pytest
 
 from app.research import calibration_run as run
+from app.decoding import completion_schema
 from app.research.corpus_runner import Excerpt, StudyRequest
 from app.research.requirement_evidence import identity, source_context, source_markers
 from scripts.tatqa_excerpt_ingestion import digest
@@ -32,7 +33,8 @@ class FakeRuntime:
 
     def generate(self, request, packed):
         self.generations += 1
-        with self._http.open(Request('http://127.0.0.1:8091/completion', data=b'{"synthetic":true}')) as response:
+        payload = json.dumps({'synthetic': True, 'json_schema': completion_schema(request, packed.evidence)}).encode()
+        with self._http.open(Request('http://127.0.0.1:8091/completion', data=payload)) as response:
             json.load(response)
         if self.generations == self.malformed_at:
             raise ValueError('Invented malformed model result')

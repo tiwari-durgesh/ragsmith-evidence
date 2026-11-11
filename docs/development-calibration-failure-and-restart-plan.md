@@ -75,8 +75,9 @@ and parser, with HTTP and model artifact access mocked. The saved development re
 must not be trimmed, unprefixed, salvaged, rescored, or used to adjust the prompt,
 token budget, model, verifier or confidence rule. Model execution is excluded
 from this preparation. The formatting correction below is the sole prospective
-decoding choice. It is specified now and awaits implementation and a new
-inference approval under the recorded plan.
+decoding choice. Its fixed schema recipe is implemented and tested with invented
+fixtures through mocked HTTP. A new inference batch still requires separate
+explicit approval under the recorded plan.
 
 ## Single pre-specified formatting correction
 
@@ -172,7 +173,7 @@ independence, generalization, or performance claim follows from this repair.
    batch under its original grid rule. Poor coverage alone authorizes no extra
    generation batch or tuning. Preserve all failures and denominators.
 
-The current preparation includes the diagnostic fixes, synthetic tests, hash
-recording and local commit. The schema recipe and linked restart allowance are
-prospective. Separate explicit approval remains required before any new model
+The current preparation includes the diagnostic fixes, fixed schema recipe,
+synthetic tests, hash recording and local commit. The linked restart allowance
+remains conditional. Separate explicit approval remains required before any new model
 start, and evaluation release and pushing remain outside this authorization.

@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 from ragsmith.evidence.models import Evidence
 from ragsmith.value_lookup import LookupQuestion
 from scripts.tatqa_excerpt_ingestion import digest
+from app.decoding import completion_schema
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -203,7 +204,9 @@ class LocalRuntime:
     def generate(self, request: LookupQuestion, packed: Packed) -> tuple[list[dict], dict]:
         with self._lock:
             self.verify_artifacts()
-            key = digest([MODEL_SHA256, SERVER_SHA256, packed.prompt, OUTPUT_LIMIT, 1729])
+            schema = completion_schema(request, packed.evidence)
+            schema_sha256 = digest(schema)
+            key = digest([MODEL_SHA256, SERVER_SHA256, packed.prompt, OUTPUT_LIMIT, 1729, schema_sha256])
             if key in self._cache:
                 candidates, audit = self._cache[key]
                 return json.loads(json.dumps(candidates)), {**audit, "cache_hit": True,
@@ -220,7 +223,8 @@ class LocalRuntime:
                 raise ValueError("Local runtime context/slots/build do not match the fixed manifest")
             payload = {"prompt": packed.prompt, "n_predict": OUTPUT_LIMIT, "temperature": 0,
                        "seed": 1729, "n_probs": 5, "post_sampling_probs": False,
-                       "return_tokens": True, "cache_prompt": False, "stream": False}
+                       "return_tokens": True, "cache_prompt": False, "stream": False,
+                       "json_schema": schema}
             http_request = urllib.request.Request(self.base_url.rstrip("/") + "/completion",
                 data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
             with self._http.open(http_request, timeout=240) as stream:
@@ -232,6 +236,7 @@ class LocalRuntime:
             audit = {"cache_key": key, "cache_hit": False, "inference_requests": 1,
                      "model_sha256": MODEL_SHA256, "server_sha256": SERVER_SHA256,
                      "seed": 1729, "confidence": "exp(mean raw value-token log probability); uncalibrated",
+                     "json_schema_sha256": schema_sha256,
                      "response_sha256": digest(response)}
             self._cache[key] = (candidates, audit)
             while len(self._cache) > 32:

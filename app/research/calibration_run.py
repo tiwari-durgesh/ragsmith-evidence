@@ -199,6 +199,11 @@ class RecordingHTTP:
             raise InvalidInput('Generation attempt limit exceeded')
         # Preserve actual request and response bytes before parsing, even on malformed output.
         stem = self.folder / f'generation-{self.calls:02}'
+        payload = json.loads(request.data)
+        if 'json_schema' not in payload:
+            raise InvalidInput('The fixed JSON schema is required for every completion')
+        write_new(stem.with_suffix('.schema.json'), {'json_schema': payload['json_schema'],
+                                                    'sha256': digest(payload['json_schema'])})
         with stem.with_suffix('.request.json').open('xb') as stream:
             stream.write(request.data)
         with self.underlying.open(request, **kwargs) as response:
