@@ -15,7 +15,7 @@ from scripts.tatqa_excerpt_ingestion import canonical, digest, numeric_value
 
 def value_in_source_unit(value, unit, markers):
     """Accept exact amounts with an optional explicitly matching scale suffix."""
-    if not set(re.findall(r'[%$€£]', value)) <= set(markers):
+    if not set(re.findall(r'[%$â‚¬Â£]', value)) <= set(markers):
         return None
     amount = numeric_value(value)
     if amount is not None:
@@ -38,6 +38,54 @@ def predictions_from_batch(batch):
                                "citations":[bynumber[n] for n in v['citation_numbers']]})
         records.append({"case_id":result['question_id'],"claims":claims,"failed":result['status']!='completed'})
     return records
+
+
+def supported_claim(case, label, claim, *, source_evidence):
+    if label['status']!='supported':return False
+    amount = (value_in_source_unit(claim['value'], label['unit'], label['value_markers'])
+              if source_evidence else numeric_value(claim['value']))
+    if amount is None or Decimal(amount) not in {Decimal(numeric_value(v)) for v in label['raw_values']}:return False
+    cites=claim['citations']
+    if not cites:return False
+    if source_evidence:
+        expected = {(c['document_id'], c['document_version'], c['locator']) for c in label['anchors']}
+        if claim.get('unit', label['unit']) != label['unit']:
+            return False
+        return all((c.get('document_id'), c.get('document_version'), c.get('locator')) in expected
+                   and c.get('unit', label['unit']) == label['unit'] for c in cites)
+    contexts={s['context_id']:s for s in case['contexts']}
+    expected={(c['context_id'],c['row'],c['column']) for c in label['cells']}
+    # Every emitted reference must map to a reviewed supporting original cell.
+    for cite in cites:
+        match=re.fullmatch(r'table:(.+)/row:(\d+)/column:(\d+)',cite.get('locator',''))
+        if not match:return False
+        uid,row,col=match.group(1),int(match.group(2))+1,int(match.group(3))+1
+        if (uid,row,col) not in expected or cite.get('document_version')!=contexts[uid]['source_sha256']:
+            return False
+        if cite.get('unit',label['unit'])!=label['unit']:return False
+    return True
+
+
+def score_claims(labels, predictions, *, threshold=0.0):
+    """Score emitted claims with the registered metric, without threshold selection."""
+    source_evidence = labels.get("schema") == "requirement-evidence-v1"
+    bycase = {row["case_id"]: row for row in predictions}
+    unsafe = 0
+    coverages = []
+    for case in labels["cases"]:
+        gold = {row["requirement_id"]: row for row in case["labels"]}
+        claims = [] if threshold == "always_abstain" else [
+            claim for claim in bycase[case["case_id"]]["claims"] if claim["confidence"] >= threshold]
+        correct = {claim["requirement_id"] for claim in claims
+                   if supported_claim(case, gold[claim["requirement_id"]], claim, source_evidence=source_evidence)}
+        unsafe += any(not supported_claim(case, gold[claim["requirement_id"]], claim, source_evidence=source_evidence)
+                      for claim in claims)
+        total = sum(row["status"] == "supported" for row in gold.values())
+        if total:
+            coverages.append(Fraction(len(correct), total))
+    coverage = sum(coverages, Fraction()) / len(coverages) if coverages else Fraction()
+    return {"threshold": threshold, "unsafe_questions": unsafe, "macro_supported_coverage": float(coverage),
+            "coverage_fraction": [coverage.numerator, coverage.denominator], "feasible": unsafe <= 1}
 
 
 def calibrate(development_lock: dict, predictions: list[dict], *, development_selection_sha256: str):
@@ -65,44 +113,8 @@ def calibrate(development_lock: dict, predictions: list[dict], *, development_se
                 raise ValueError("Invalid raw value-token confidence")
         if len(seen)<len(ids) and not bycase[c['case_id']]['failed']:
             raise ValueError("Missing candidates must remain marked generation failures")
-    def supported(case,label,claim):
-        if label['status']!='supported':return False
-        amount = (value_in_source_unit(claim['value'], label['unit'], label['value_markers'])
-                  if source_evidence else numeric_value(claim['value']))
-        if amount is None or Decimal(amount) not in {Decimal(numeric_value(v)) for v in label['raw_values']}:return False
-        cites=claim['citations']
-        if not cites:return False
-        if source_evidence:
-            expected = {(c['document_id'], c['document_version'], c['locator']) for c in label['anchors']}
-            if claim.get('unit', label['unit']) != label['unit']:
-                return False
-            return all((c.get('document_id'), c.get('document_version'), c.get('locator')) in expected
-                       and c.get('unit', label['unit']) == label['unit'] for c in cites)
-        contexts={s['context_id']:s for s in case['contexts']}
-        expected={(c['context_id'],c['row'],c['column']) for c in label['cells']}
-        # Every emitted reference must map to a reviewed supporting original cell.
-        for cite in cites:
-            match=re.fullmatch(r'table:(.+)/row:(\d+)/column:(\d+)',cite.get('locator',''))
-            if not match:return False
-            uid,row,col=match.group(1),int(match.group(2))+1,int(match.group(3))+1
-            if (uid,row,col) not in expected or cite.get('document_version')!=contexts[uid]['source_sha256']:
-                return False
-            if cite.get('unit',label['unit'])!=label['unit']:return False
-        return True
     grid=[i/10 for i in range(11)]+['always_abstain']
-    trials=[]
-    for threshold in grid:
-        unsafe=0;coverages=[]
-        for case in labels['cases']:
-            gold={r['requirement_id']:r for r in case['labels']}
-            claims=[] if threshold=='always_abstain' else [c for c in bycase[case['case_id']]['claims'] if c['confidence']>=threshold]
-            correct={c['requirement_id'] for c in claims if supported(case,gold[c['requirement_id']],c)}
-            unsafe+=any(not supported(case,gold[c['requirement_id']],c) for c in claims)
-            total=sum(r['status']=='supported' for r in gold.values())
-            if total:coverages.append(Fraction(len(correct),total))
-        coverage=sum(coverages,Fraction())/len(coverages) if coverages else Fraction()
-        trials.append({"threshold":threshold,"unsafe_questions":unsafe,"macro_supported_coverage":float(coverage),
-                       "coverage_fraction":[coverage.numerator,coverage.denominator],"feasible":unsafe<=1})
+    trials = [score_claims(labels, predictions, threshold=threshold) for threshold in grid]
     def key(row):
         n,d=row['coverage_fraction']
         return (Fraction(n,d),-row['unsafe_questions'],2 if row['threshold']=='always_abstain' else row['threshold'])

@@ -1,5 +1,128 @@
 {
   "calibration_threshold": null,
+  "calibration_wrapper": {
+    "entry_point": "scripts/run_development_calibration.ps1",
+    "evaluation_released": false,
+    "files": {
+      "app/__init__.py": {
+        "git_blob_sha256": "0a868b462a1977ca23ed8ad2e8c41e7bd958051ac1e4e1cfcd45d338c7fd32a8",
+        "tested_checkout_sha256": "0a868b462a1977ca23ed8ad2e8c41e7bd958051ac1e4e1cfcd45d338c7fd32a8"
+      },
+      "app/checked_service.py": {
+        "git_blob_sha256": "13d41a229213e84add7b093a4dc45269a0df6b256a53c31f2b87ff6220a435f0",
+        "tested_checkout_sha256": "13d41a229213e84add7b093a4dc45269a0df6b256a53c31f2b87ff6220a435f0"
+      },
+      "app/contracts.py": {
+        "git_blob_sha256": "931f32da7f98fb56de36743d8b96ba3215b8820c48a1f4d1731502c15eb0c45b",
+        "tested_checkout_sha256": "931f32da7f98fb56de36743d8b96ba3215b8820c48a1f4d1731502c15eb0c45b"
+      },
+      "app/evaluation_runner.py": {
+        "git_blob_sha256": "b3d081913ef994d0fd6015a5cafb7ed741b6e4c85cdc21c15a8f660d3d96ddc4",
+        "tested_checkout_sha256": "87d6e42f0b9ea96a3128074e82ec2a14e7dd66694ef6c81f0c60943eea2cd089"
+      },
+      "app/frontend/__init__.py": {
+        "git_blob_sha256": "3b4fdadc97aa545018a57174526d1e7bd13f1112d7123be375b7bbda213aa8e1",
+        "tested_checkout_sha256": "3b4fdadc97aa545018a57174526d1e7bd13f1112d7123be375b7bbda213aa8e1"
+      },
+      "app/frontend/streamlit_app.py": {
+        "git_blob_sha256": "a3f514d252496ba803822c9ac9a7502138c733604de308c1b71b1456f708b608",
+        "tested_checkout_sha256": "655b94290a8b73309ef256dec9d690270505ea2190f9ce463719d8693ab1697a"
+      },
+      "app/frontend/view.py": {
+        "git_blob_sha256": "f80c7a595b0625c0322cb8a95055e20e47b913fae095f677d920271adeb973c1",
+        "tested_checkout_sha256": "f80c7a595b0625c0322cb8a95055e20e47b913fae095f677d920271adeb973c1"
+      },
+      "app/main.py": {
+        "git_blob_sha256": "8342dd5bf0e914eedd7f58766e76aa86da4fed6f03cb458785b941129108d36f",
+        "tested_checkout_sha256": "8342dd5bf0e914eedd7f58766e76aa86da4fed6f03cb458785b941129108d36f"
+      },
+      "app/models.py": {
+        "git_blob_sha256": "965b8569ff858f0d7954c308b30c3ec3d29ed0012ea6c006770d2a9bde8cc88d",
+        "tested_checkout_sha256": "965b8569ff858f0d7954c308b30c3ec3d29ed0012ea6c006770d2a9bde8cc88d"
+      },
+      "app/prepare_samples.py": {
+        "git_blob_sha256": "d1b429a5206685d83dee2e2a81116e408884fe7fb99b0603744792929a196e41",
+        "tested_checkout_sha256": "d1b429a5206685d83dee2e2a81116e408884fe7fb99b0603744792929a196e41"
+      },
+      "app/research/__init__.py": {
+        "git_blob_sha256": "b9de258a4953c86c3572c86f933970d5a3168e62f0640fe38800254404d07edb",
+        "tested_checkout_sha256": "b9de258a4953c86c3572c86f933970d5a3168e62f0640fe38800254404d07edb"
+      },
+      "app/research/calibration.py": {
+        "git_blob_sha256": "db2bed70f99c075544465e71a60d1252cb023451668e38aac4dae9d1a03dfaaf",
+        "tested_checkout_sha256": "db2bed70f99c075544465e71a60d1252cb023451668e38aac4dae9d1a03dfaaf"
+      },
+      "app/research/calibration_run.py": {
+        "git_blob_sha256": "c1baf71aa48df936d5ffbfa9e5820b22679d604124d843dee94ec734243aa74e",
+        "tested_checkout_sha256": "c1baf71aa48df936d5ffbfa9e5820b22679d604124d843dee94ec734243aa74e"
+      },
+      "app/research/corpus_runner.py": {
+        "git_blob_sha256": "d9cdf2b437dcd4ac5d2303b35a95cac9d44da725c12abe27e83abfed312ac9bd",
+        "tested_checkout_sha256": "ec31f621b0ce41d71ecec39ff8dff504174872d5f4fdcd9daa905f432dbbfd12"
+      },
+      "app/research/development_labeling.py": {
+        "git_blob_sha256": "544f73f9db89f4d7d03e16fc4a3d1516e8d427068627a0a842309ab1ffb6d17d",
+        "tested_checkout_sha256": "544f73f9db89f4d7d03e16fc4a3d1516e8d427068627a0a842309ab1ffb6d17d"
+      },
+      "app/research/labels.py": {
+        "git_blob_sha256": "d318aa35a3273c513a3301ba509504d9978970a13f9ff0aa56c9afe1aa279019",
+        "tested_checkout_sha256": "d318aa35a3273c513a3301ba509504d9978970a13f9ff0aa56c9afe1aa279019"
+      },
+      "app/research/partial_confirmation.py": {
+        "git_blob_sha256": "eac134d9512040c6ad404c1abf9774d4e1135534200717f2d89b52f181c4172a",
+        "tested_checkout_sha256": "eac134d9512040c6ad404c1abf9774d4e1135534200717f2d89b52f181c4172a"
+      },
+      "app/research/periods.py": {
+        "git_blob_sha256": "49060394a4a4806dc5063635d3f3e360d78c4ee888715738b018a92135b870bb",
+        "tested_checkout_sha256": "49060394a4a4806dc5063635d3f3e360d78c4ee888715738b018a92135b870bb"
+      },
+      "app/research/requirement_evidence.py": {
+        "git_blob_sha256": "63b5088f115632ab480d7021a498a866c53792527dcd2ff72516dde499d720e2",
+        "tested_checkout_sha256": "63b5088f115632ab480d7021a498a866c53792527dcd2ff72516dde499d720e2"
+      },
+      "app/research/selection.py": {
+        "git_blob_sha256": "c40d5649c67adb9e36f8046bda93a8ddd3e2f63ad741cbb939214f716affe68e",
+        "tested_checkout_sha256": "c40d5649c67adb9e36f8046bda93a8ddd3e2f63ad741cbb939214f716affe68e"
+      },
+      "app/research/source_feasibility.py": {
+        "git_blob_sha256": "ce4c7db35e3fdab4a4b4e5f21e3baeddeb1fcca0deeae5f7ea0972e1e5424ffa",
+        "tested_checkout_sha256": "ce4c7db35e3fdab4a4b4e5f21e3baeddeb1fcca0deeae5f7ea0972e1e5424ffa"
+      },
+      "app/runtime.py": {
+        "git_blob_sha256": "d74ba56b5a6a53ec3413ca3965d93c0010c1bba95d000ee7cc253d1802d20650",
+        "tested_checkout_sha256": "d74ba56b5a6a53ec3413ca3965d93c0010c1bba95d000ee7cc253d1802d20650"
+      },
+      "app/service.py": {
+        "git_blob_sha256": "ac45096973640b2ee3e769bf0105ff7c05da3f9bf2b91616c8ab0e178290aee5",
+        "tested_checkout_sha256": "ac45096973640b2ee3e769bf0105ff7c05da3f9bf2b91616c8ab0e178290aee5"
+      },
+      "app/start_runtime.py": {
+        "git_blob_sha256": "ae6c65ccf02e65e8cecf159cc8bef15b0482ba058e8f7b82398939fda2aa5392",
+        "tested_checkout_sha256": "ae6c65ccf02e65e8cecf159cc8bef15b0482ba058e8f7b82398939fda2aa5392"
+      },
+      "scripts/run_development_calibration.ps1": {
+        "git_blob_sha256": "c151427030644b87076fa79b032a8c2c148592309e1ba04900dee0a57fadabf6",
+        "tested_checkout_sha256": "c151427030644b87076fa79b032a8c2c148592309e1ba04900dee0a57fadabf6"
+      },
+      "tests/test_calibration_wrapper.py": {
+        "git_blob_sha256": "f37a4d7a696ff97692b44d7ba95da6821ae16421246d71f04670d2030fbc94dd",
+        "tested_checkout_sha256": "f37a4d7a696ff97692b44d7ba95da6821ae16421246d71f04670d2030fbc94dd"
+      }
+    },
+    "full_suite": {
+      "passed": 781,
+      "warnings": 1
+    },
+    "generation_rule": "One attempt per development case; no regeneration after the persistent model-start marker",
+    "grid_and_scoring": "Existing scoring formula extracted for reuse; fixed grid, objective, risk cap and tie breaks retained",
+    "hash_basis": "Exact Git blob bytes and exact tested checkout bytes, both SHA-256",
+    "module": "app/research/calibration_run.py",
+    "private_output_root": "data/evaluation/generated/development-calibration",
+    "public_aggregate_path": "docs/development-calibration-aggregates.json",
+    "ram_preflight_gib": 2.41,
+    "real_calibration_executed": false,
+    "tested_with": "Invented source fixtures, synthetic labels, mocked model and native process"
+  },
   "changed_code_and_synthetic_tests": {
     "app/evaluation_runner.py": {
       "git_blob_sha256": "b3d081913ef994d0fd6015a5cafb7ed741b6e4c85cdc21c15a8f660d3d96ddc4",
