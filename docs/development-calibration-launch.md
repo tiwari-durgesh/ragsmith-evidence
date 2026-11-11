@@ -1,5 +1,13 @@
 # Local development calibration commands
 
+The original completed batch has been rejected as an invalid calibration gate.
+Its generated public summary stays uncommitted and the existing run marker
+blocks another Run. Read the prospective incident and single-restart procedure
+in [the incident plan](development-calibration-failure-and-restart-plan.md).
+The restart requires separate explicit inference approval and its own linked
+namespace. The original Commit action rejects legacy summaries lacking proof
+of an accepted structured generation.
+
 Run from the repository root in Windows PowerShell. Close Codex, VS Code,
 web browsers, Teams or Zoom, Streamlit, and any other model servers first.
 

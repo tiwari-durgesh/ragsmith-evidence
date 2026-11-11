@@ -208,7 +208,8 @@ def test_policy_abstention_is_scored_without_becoming_generation_failure(monkeyp
 def test_commit_stages_only_allowlisted_public_note(monkeypatch, tmp_path):
     public = tmp_path / 'docs/development-calibration-aggregates.json'
     public.parent.mkdir()
-    run.write_new(public, {'status': 'complete', 'annotation_status': 'provisional', 'denominators': {},
+    run.write_new(public, {'status': 'complete', 'annotation_status': 'provisional',
+                          'denominators': {'accepted_structured_generations': 17},
                           'grid': [], 'policies': {}, 'threshold': 'always_abstain', 'hashes': {},
                           'evaluation_released': False, 'graded_limitations': {}, 'tests': {'passed': 1}})
     monkeypatch.setattr(run, 'ROOT', tmp_path)
@@ -226,6 +227,13 @@ def test_commit_stages_only_allowlisted_public_note(monkeypatch, tmp_path):
     run.commit_results()
     assert calls[0] == ['git', 'add', '--', 'docs/development-calibration-aggregates.json']
     assert all('push' not in call and '.' not in call for call in calls)
+    old = run.read(public)
+    old['denominators'] = {'generation_failure_questions': 17}
+    public.write_bytes(run.canonical(old))
+    count = len(calls)
+    with pytest.raises(run.InvalidInput, match='cannot be committed'):
+        run.commit_results()
+    assert len(calls) == count
 
 
 def test_native_guard_and_server_arguments_use_mocked_process_only(monkeypatch, tmp_path):

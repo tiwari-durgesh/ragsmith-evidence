@@ -225,7 +225,8 @@ class LocalRuntime:
                 data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
             with self._http.open(http_request, timeout=240) as stream:
                 response = json.load(stream)
-            if response.get("truncated", False) or response.get("stopped_limit", False):
+            if (response.get("truncated", False) or response.get("stopped_limit", False)
+                    or response.get("stop_type") == "limit"):
                 raise ValueError("Runtime context/output truncated; no repair/retry")
             candidates = parse_generation(response, request, list(packed.evidence))
             audit = {"cache_key": key, "cache_hit": False, "inference_requests": 1,

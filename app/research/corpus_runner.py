@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import traceback
 from dataclasses import dataclass
 from pathlib import Path
 from subprocess import SubprocessError
@@ -191,7 +192,9 @@ class GenerationCache:
                 record = {"key": key, "status": "success", "candidates": raw, "audit": audit}
                 canonical(record)  # Reject NaN/nonserializable runtime audit before writing.
             except FAILURES as exc:
-                record = {"key": key, "status": "failure", "failure_type": type(exc).__name__}
+                record = {"key": key, "status": "failure", "failure_type": type(exc).__name__,
+                          "failure_stage": "generation_or_candidate_validation",
+                          "failure_message": str(exc), "private_traceback": traceback.format_exc()}
             with path.open("xb") as stream:
                 stream.write(canonical({"record": record, "sha256": digest(record)}))
         if record["status"] == "failure":

@@ -74,6 +74,10 @@ class InvalidInput(ValueError):
     pass
 
 
+class InvalidGenerationBatch(ValueError):
+    pass
+
+
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT)
 
@@ -384,6 +388,7 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
                                                    'code_freeze_sha256': hashes['compatibility_freeze']})
         runtime._http = RecordingHTTP(runtime._http, attempt)
         prepared_cases, results = [], []
+        structured_generations = 0
         with server_factory(runtime, attempt) as guard:
             for request in sorted(requests, key=lambda r: r.case_id):
                 guard()
@@ -410,6 +415,7 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
                 if not cached_path.is_file():
                     raise InvalidInput('Generation cache record missing')
                 cached_record = read(cached_path)['record']
+                structured_generations += cached_record['status'] == 'success'
                 if cached_record.get('failure_type') in {'OSError', 'TimeoutError', 'URLError', 'HTTPError', 'RuntimeError'}:
                     raise GuardStop('Operational generation failure; stopping without retry')
                 # A cached failure is a terminal generation failure, retained in the denominator.
@@ -420,6 +426,15 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
         write_new(attempt / 'batch.json', batch)
         predictions = predictions_from_batch(batch)
         write_new(attempt / 'predictions.json', predictions)
+        if structured_generations == 0:
+            failure_counts = {'development_questions': 17, 'supported_questions': 14,
+                              'generation_attempts': runtime._http.calls, 'accepted_structured_generations': 0,
+                              'generation_failure_questions': sum(p['failed'] for p in predictions)}
+            write_new(attempt / 'denominators.json', failure_counts)
+            write_new(attempt / 'failure-hashes.json', {p.relative_to(attempt).as_posix(): file_hash(p)
+                      for p in sorted(attempt.rglob('*')) if p.is_file() and p.name != 'status.json'})
+            progress(**failure_counts)
+            raise InvalidGenerationBatch('Zero structured generations accepted; calibration gate failed')
         progress(state='calibrating')
         calibrated = calibrate(gold, predictions, development_selection_sha256=gold['evidence']['selection_sha256'])
         write_new(attempt / 'grid.json', calibrated['trials'])
@@ -450,6 +465,7 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
         write_new(attempt / 'graded-limitations.json', limitations)
         denominators = {'development_questions': 17, 'supported_questions': 14, 'requirements': 34,
                         'supported_requirements': 22, 'missing_requirements': 12,
+                        'accepted_structured_generations': structured_generations,
                         'generation_failure_questions': sum(p['failed'] for p in predictions),
                         'generation_attempts': runtime._http.calls, 'generation_retries': 0}
         write_new(attempt / 'denominators.json', denominators)
@@ -479,7 +495,8 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
     except (Exception, KeyboardInterrupt) as exc:
         if 'runtime' in locals() and isinstance(getattr(runtime, '_http', None), RecordingHTTP):
             status['generation_attempts'] = runtime._http.calls
-        progress(state='stopped', failure_type=type(exc).__name__)
+        progress(state='failed_calibration_gate' if isinstance(exc, InvalidGenerationBatch) else 'stopped',
+                 failure_type=type(exc).__name__)
         # Details remain private. Public failures have aggregate progress and hashes only.
         write_new(attempt / 'stop.json', {'type': type(exc).__name__, 'message': str(exc), 'utc': now()})
         return 2
@@ -512,6 +529,8 @@ def commit_results():
                'graded_limitations', 'tests'}
     if set(summary) != allowed or summary['evaluation_released'] is not False:
         raise InvalidInput('Unexpected public result fields')
+    if summary['denominators'].get('accepted_structured_generations', 0) <= 0:
+        raise InvalidInput('An all-invalid or legacy unverified batch cannot be committed as calibration')
     if file_hash(PUBLIC) != status().get('public_summary_sha256'):
         raise InvalidInput('Public summary changed after the completed run')
     name = PUBLIC.relative_to(ROOT).as_posix()
