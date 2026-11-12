@@ -112,9 +112,17 @@
         "git_blob_sha256": "36796c47dc472e478e29af54aca1fe2cc07000fed7aff6f24414c324a5dd2262",
         "tested_checkout_sha256": "36796c47dc472e478e29af54aca1fe2cc07000fed7aff6f24414c324a5dd2262"
       },
+      "docs/json-schema-synthetic-smoke-plan.md": {
+        "git_blob_sha256": "fb03ef8dd6ede7bda69ec640d569fbfa6c54cffc8933c7d5310879538128d5bc",
+        "tested_checkout_sha256": "fb03ef8dd6ede7bda69ec640d569fbfa6c54cffc8933c7d5310879538128d5bc"
+      },
       "scripts/run_development_calibration.ps1": {
         "git_blob_sha256": "c151427030644b87076fa79b032a8c2c148592309e1ba04900dee0a57fadabf6",
         "tested_checkout_sha256": "c151427030644b87076fa79b032a8c2c148592309e1ba04900dee0a57fadabf6"
+      },
+      "scripts/smoke_json_schema_once.py": {
+        "git_blob_sha256": "80e2adfea3a92e293cf822c70e0baee49e0b56e99d369c6494d87eee26602e17",
+        "tested_checkout_sha256": "80e2adfea3a92e293cf822c70e0baee49e0b56e99d369c6494d87eee26602e17"
       },
       "tests/test_calibration_incident.py": {
         "git_blob_sha256": "cdeee4beada92e03559309fb96842fd65debc4ff3a9e342c130059f4f507dcc6",
@@ -252,6 +260,28 @@
   "source_tree": "3261c6087757b9f3d9aed1166e264de45ac4f479",
   "status": "compatibility and source-only development evidence frozen",
   "synthetic_compatibility_tests_only": true,
+  "synthetic_schema_smoke": {
+    "calibration_restart_authorized": false,
+    "completion_request_limit": 1,
+    "evaluation_release_authorized": false,
+    "files": {
+      "docs/json-schema-synthetic-smoke-plan.md": {
+        "git_blob_sha256": "fb03ef8dd6ede7bda69ec640d569fbfa6c54cffc8933c7d5310879538128d5bc",
+        "tested_checkout_sha256": "fb03ef8dd6ede7bda69ec640d569fbfa6c54cffc8933c7d5310879538128d5bc"
+      },
+      "scripts/smoke_json_schema_once.py": {
+        "git_blob_sha256": "80e2adfea3a92e293cf822c70e0baee49e0b56e99d369c6494d87eee26602e17",
+        "tested_checkout_sha256": "80e2adfea3a92e293cf822c70e0baee49e0b56e99d369c6494d87eee26602e17"
+      }
+    },
+    "minimum_available_ram_gib": 2.41,
+    "native_smoke_executed_during_preparation": false,
+    "private_output_root": "data/evaluation/generated/json-schema-one-request-smoke",
+    "restart_allowance_consumed": false,
+    "scope": "One invented schema and raw log-probability request, executed manually with Codex and VS Code closed",
+    "user_approved_date": "2026-11-12",
+    "validation": "Static Python syntax check only; no model execution"
+  },
   "unchanged_input_code_and_specification_git_blob_sha256": {
     "app/requirements-lock.txt": "587baf237e5a973258987418f0cc9501adb8bc393485aed78127432a60c43281",
     "app/start_runtime.py": "ae6c65ccf02e65e8cecf159cc8bef15b0482ba058e8f7b82398939fda2aa5392",
