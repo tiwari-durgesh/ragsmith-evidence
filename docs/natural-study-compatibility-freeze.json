@@ -56,9 +56,13 @@
         "git_blob_sha256": "db2bed70f99c075544465e71a60d1252cb023451668e38aac4dae9d1a03dfaaf",
         "tested_checkout_sha256": "db2bed70f99c075544465e71a60d1252cb023451668e38aac4dae9d1a03dfaaf"
       },
+      "app/research/calibration_restart.py": {
+        "git_blob_sha256": "1a894680de7522d3ccddc82decbdbd22bbd1817a5e6329a5ceec1d7b76908dce",
+        "tested_checkout_sha256": "1a894680de7522d3ccddc82decbdbd22bbd1817a5e6329a5ceec1d7b76908dce"
+      },
       "app/research/calibration_run.py": {
-        "git_blob_sha256": "84d599d7811c03250db49bdf7c84078bdd7025c442f8aa8ac5da111673358096",
-        "tested_checkout_sha256": "84d599d7811c03250db49bdf7c84078bdd7025c442f8aa8ac5da111673358096"
+        "git_blob_sha256": "dec8bd5ce164d58c932aa84d39482d460e7a6a4f8e9f62528de77dfbc835cd6a",
+        "tested_checkout_sha256": "dec8bd5ce164d58c932aa84d39482d460e7a6a4f8e9f62528de77dfbc835cd6a"
       },
       "app/research/corpus_runner.py": {
         "git_blob_sha256": "57cd16a143059d6bf41516fda48b0ffe98f1b43361539453593903820a1d4359",
@@ -116,6 +120,14 @@
         "git_blob_sha256": "fb03ef8dd6ede7bda69ec640d569fbfa6c54cffc8933c7d5310879538128d5bc",
         "tested_checkout_sha256": "fb03ef8dd6ede7bda69ec640d569fbfa6c54cffc8933c7d5310879538128d5bc"
       },
+      "docs/linked-calibration-restart-plan.md": {
+        "git_blob_sha256": "5c11dd9e2cb1aab7b956f9ca2bba76a0c456771ad292ddef493ba5478e43e76b",
+        "tested_checkout_sha256": "5c11dd9e2cb1aab7b956f9ca2bba76a0c456771ad292ddef493ba5478e43e76b"
+      },
+      "scripts/run_calibration_restart_1.ps1": {
+        "git_blob_sha256": "d16a4a45eb22b931967375f7605e341fcc41ebd296293f29770c6c28aaf69558",
+        "tested_checkout_sha256": "d16a4a45eb22b931967375f7605e341fcc41ebd296293f29770c6c28aaf69558"
+      },
       "scripts/run_development_calibration.ps1": {
         "git_blob_sha256": "c151427030644b87076fa79b032a8c2c148592309e1ba04900dee0a57fadabf6",
         "tested_checkout_sha256": "c151427030644b87076fa79b032a8c2c148592309e1ba04900dee0a57fadabf6"
@@ -125,12 +137,16 @@
         "tested_checkout_sha256": "80e2adfea3a92e293cf822c70e0baee49e0b56e99d369c6494d87eee26602e17"
       },
       "tests/test_calibration_incident.py": {
-        "git_blob_sha256": "cdeee4beada92e03559309fb96842fd65debc4ff3a9e342c130059f4f507dcc6",
-        "tested_checkout_sha256": "cdeee4beada92e03559309fb96842fd65debc4ff3a9e342c130059f4f507dcc6"
+        "git_blob_sha256": "17746fcf25de5b3c4926b7f7138826de72ac65fee9fbb2a7f374b9d4d55c7d17",
+        "tested_checkout_sha256": "17746fcf25de5b3c4926b7f7138826de72ac65fee9fbb2a7f374b9d4d55c7d17"
+      },
+      "tests/test_calibration_restart.py": {
+        "git_blob_sha256": "8b1695f0b1d9a49bd1d6bfc957ff271e70e4b0721417adbfe2a35fff5092e8dd",
+        "tested_checkout_sha256": "8b1695f0b1d9a49bd1d6bfc957ff271e70e4b0721417adbfe2a35fff5092e8dd"
       },
       "tests/test_calibration_wrapper.py": {
-        "git_blob_sha256": "d862e28753baee44426fddd36d5e0e3e5445eac7b5810046384524da704680c1",
-        "tested_checkout_sha256": "d862e28753baee44426fddd36d5e0e3e5445eac7b5810046384524da704680c1"
+        "git_blob_sha256": "ba84cb5684cd54cbcee85b6d22fa98772382df2e660de6fe480e7c2f5df36ff4",
+        "tested_checkout_sha256": "ba84cb5684cd54cbcee85b6d22fa98772382df2e660de6fe480e7c2f5df36ff4"
       },
       "tests/test_decoding_schema.py": {
         "git_blob_sha256": "64a82442e392af4108482843bb8e001027e70d2bcfb03584aa308ad16e3ac885",
@@ -138,7 +154,7 @@
       }
     },
     "full_suite": {
-      "passed": 791,
+      "passed": 809,
       "warnings": 1
     },
     "generation_rule": "One attempt per development case; no regeneration after the persistent model-start marker",
@@ -239,6 +255,75 @@
     "rejected_public_summary_sha256": "f00ef3f5a8115d67d7d010f245a2457c22d6a7cbf9d62071f7dab8783a4fd8d1",
     "single_formatting_correction": "Pre-specified json_schema decoding; same prompts and no output repair",
     "status": "Diagnostic fixes tested and committed prospectively; new inference awaits separate explicit approval"
+  },
+  "linked_calibration_restart": {
+    "abort_on_any_output_contract_failure": false,
+    "evaluation_released": false,
+    "files": {
+      "app/research/calibration_restart.py": {
+        "git_blob_sha256": "1a894680de7522d3ccddc82decbdbd22bbd1817a5e6329a5ceec1d7b76908dce",
+        "tested_checkout_sha256": "1a894680de7522d3ccddc82decbdbd22bbd1817a5e6329a5ceec1d7b76908dce"
+      },
+      "app/research/calibration_run.py": {
+        "git_blob_sha256": "dec8bd5ce164d58c932aa84d39482d460e7a6a4f8e9f62528de77dfbc835cd6a",
+        "tested_checkout_sha256": "dec8bd5ce164d58c932aa84d39482d460e7a6a4f8e9f62528de77dfbc835cd6a"
+      },
+      "docs/linked-calibration-restart-plan.md": {
+        "git_blob_sha256": "5c11dd9e2cb1aab7b956f9ca2bba76a0c456771ad292ddef493ba5478e43e76b",
+        "tested_checkout_sha256": "5c11dd9e2cb1aab7b956f9ca2bba76a0c456771ad292ddef493ba5478e43e76b"
+      },
+      "scripts/run_calibration_restart_1.ps1": {
+        "git_blob_sha256": "d16a4a45eb22b931967375f7605e341fcc41ebd296293f29770c6c28aaf69558",
+        "tested_checkout_sha256": "d16a4a45eb22b931967375f7605e341fcc41ebd296293f29770c6c28aaf69558"
+      },
+      "tests/test_calibration_incident.py": {
+        "git_blob_sha256": "17746fcf25de5b3c4926b7f7138826de72ac65fee9fbb2a7f374b9d4d55c7d17",
+        "tested_checkout_sha256": "17746fcf25de5b3c4926b7f7138826de72ac65fee9fbb2a7f374b9d4d55c7d17"
+      },
+      "tests/test_calibration_restart.py": {
+        "git_blob_sha256": "8b1695f0b1d9a49bd1d6bfc957ff271e70e4b0721417adbfe2a35fff5092e8dd",
+        "tested_checkout_sha256": "8b1695f0b1d9a49bd1d6bfc957ff271e70e4b0721417adbfe2a35fff5092e8dd"
+      },
+      "tests/test_calibration_wrapper.py": {
+        "git_blob_sha256": "ba84cb5684cd54cbcee85b6d22fa98772382df2e660de6fe480e7c2f5df36ff4",
+        "tested_checkout_sha256": "ba84cb5684cd54cbcee85b6d22fa98772382df2e660de6fe480e7c2f5df36ff4"
+      }
+    },
+    "hash_basis": "Exact staged Git blob bytes and exact tested checkout bytes, SHA-256",
+    "inference_approved": false,
+    "model_start_marker_created_immediately_before_process_attempt": true,
+    "model_started": false,
+    "only_zero_accepted_completed_batch_invalid": true,
+    "original_run_marker_sha256": "d4cc5bdea2cbf51577055c0f8f153c815950d1fad352cc6f3268ca064275163c",
+    "output_failure_rule": "Cache each failed response once, retain 17-question denominator, continue without repair or retry",
+    "output_limit": 384,
+    "pre_startup_refusal_rule": "Preserve records without run.claim; corrected RAM/input/port preflight may be repeated",
+    "preparation_tests": {
+      "failed": 0,
+      "passed": 809,
+      "warnings": 1
+    },
+    "prepared_client_date": "2026-11-29",
+    "private_output_root": "data/evaluation/generated/development-calibration-restart-1",
+    "probability_methods": "post_sampling_probs false requested; grammar-conditioning of returned logprobs unknown",
+    "public_file_writes": false,
+    "published_protocol_commit": "c21a6ea448a5435656de4d8ea766b232a4ae0ced",
+    "refuse_any_existing_restart_directory": false,
+    "reuse_after_preflight_refusal": true,
+    "saved_synthetic_smoke_verified": {
+      "completion_requests": 1,
+      "output_tokens": 31,
+      "restart_allowance_consumed": false,
+      "result_sha256": "7908be107a2ac5c6befe038b181d66743ae54193ee31bbff314886bbf9d19254",
+      "returned_probability_records": 31,
+      "schema_request_accepted": true,
+      "strict_parser_passed": true
+    },
+    "state": "local freeze; inference remains unapproved",
+    "temporary_preflight_lock_is_not_restart_consumption": true,
+    "threshold_rule": "fixed grid 0..1 by 0.1 plus always_abstain; maximize macro supported coverage on 14; <=1 unsafe among 17; ties fewer unsafe then higher threshold; no interpolation",
+    "truncation_rule": "Option b: retain 384 and fail on stop_type limit",
+    "value_maxLength_added": false
   },
   "recorded_runtime_artifact_sha256": {
     "llama-server.exe": "f914f66e4886d3eb6dba76c0285a26d07b3943ac93152d72b470fe3d87ece41c",

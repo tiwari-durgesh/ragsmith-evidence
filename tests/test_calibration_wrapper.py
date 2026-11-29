@@ -51,7 +51,9 @@ class FakeRuntime:
 
 
 @contextmanager
-def fake_server(runtime, folder):
+def fake_server(runtime, folder, on_start=None):
+    if on_start is not None:
+        on_start()
     yield lambda: None
 
 

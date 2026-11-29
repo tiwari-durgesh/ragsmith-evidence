@@ -30,7 +30,7 @@ def mocked_runtime(monkeypatch, shape):
             evidence_id = 'evidence_id:' + evidence_id
         content = json.dumps({'answers': [{'requirement_id': r['requirement_id'], 'value': '7',
                                           'citations': [evidence_id]} for r in source['requirements']]})
-        if shape == 'trailing_quote':
+        if shape == 'trailing_quote' or (shape == 'first_trailing_quote' and len(calls) == 1):
             content += '"'
         elif shape == 'delimiter':
             content = content.replace(', "value"', ' "value"', 1)

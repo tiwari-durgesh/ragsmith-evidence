@@ -214,10 +214,9 @@ class RecordingHTTP:
 
 
 @contextmanager
-def server(runtime, folder):
+def server(runtime, folder, on_start=None):
     # Refuse an occupied port instead of attaching to another process.
-    with socket.socket() as probe:
-        probe.bind(('127.0.0.1', SETTINGS['port']))
+    check_port()
     command = [str(runtime.server), '-m', str(runtime.model), '--host', '127.0.0.1', '--port', str(SETTINGS['port']),
                '-c', '4096', '-t', '6', '-tb', '6', '-b', '128', '-ub', '128', '--parallel', '1',
                '--temp', '0', '--seed', '1729', '-n', '384', '--no-warmup']
@@ -252,6 +251,8 @@ def server(runtime, folder):
 
     with (folder / 'server.log').open('xb') as log:
         try:
+            if on_start is not None:
+                on_start()
             process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             memory = ProcessMemory(process.pid)
@@ -341,15 +342,20 @@ def publish(path, summary):
     write_new(path, summary)
 
 
+def check_port():
+    with socket.socket() as probe:
+        probe.bind(('127.0.0.1', SETTINGS['port']))
+
+
 def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_factory=pinned_runtime,
             runtime_verifier=verify_runtime, server_factory=server, memory_reader=physical_memory,
-            test_runner=full_tests):
+            test_runner=full_tests, claim_metadata=None, startup_preflight=None, defer_start_marker=False):
     root = private_path(root)
     root.mkdir(parents=True, exist_ok=True)
     attempt = root / ('attempt-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + uuid4().hex[:8])
     attempt.mkdir()
     status = {'state': 'preflight', 'started_utc': now(), 'completed_cases': 0, 'planned_cases': 17,
-              'generation_attempts': 0, 'evaluation_released': False}
+              'generation_attempts': 0, 'evaluation_released': False, 'model_start_attempted': False}
 
     def progress(**fields):
         status.update(fields, updated_utc=now())
@@ -388,13 +394,23 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
             return 2
         if public.exists():
             raise InvalidInput('Public result already exists')
-        write_new(root / 'run.claim', {'attempt': attempt.name, 'created_utc': now()})
+        if startup_preflight is not None:
+            startup_preflight()
+        def mark_model_start():
+            write_new(root / 'run.claim', {**(claim_metadata or {}), 'attempt': attempt.name, 'created_utc': now()})
+            progress(model_start_attempted=True)
+        if not defer_start_marker:
+            mark_model_start()
         cache = GenerationCache(attempt / 'cache', {'environment_sha256': digest(environment), 'settings': SETTINGS,
                                                    'code_freeze_sha256': hashes['compatibility_freeze']})
         runtime._http = RecordingHTTP(runtime._http, attempt)
         prepared_cases, results = [], []
         structured_generations = 0
-        with server_factory(runtime, attempt) as guard:
+        context = (server_factory(runtime, attempt, mark_model_start) if defer_start_marker
+                   else server_factory(runtime, attempt))
+        with context as guard:
+            if not status['model_start_attempted']:
+                raise InvalidInput('Server factory did not record its model-start attempt')
             for request in sorted(requests, key=lambda r: r.case_id):
                 guard()
                 progress(state='preparing_case')
@@ -504,6 +520,18 @@ def execute(*, root=OUTPUT, public=PUBLIC, input_loader=load_inputs, runtime_fac
                  failure_type=type(exc).__name__)
         # Details remain private. Public failures have aggregate progress and hashes only.
         write_new(attempt / 'stop.json', {'type': type(exc).__name__, 'message': str(exc), 'utc': now()})
+        if not (attempt / 'denominators.json').exists():
+            attempted = status['generation_attempts']
+            accepted = locals().get('structured_generations', 0)
+            failed = sum(r['status'] != 'completed' for r in locals().get('results', []))
+            write_new(attempt / 'denominators.json', {
+                'development_questions': 17, 'supported_questions': 14,
+                'generation_attempts': attempted, 'accepted_structured_generations': accepted,
+                'generation_failure_questions': max(failed, attempted - accepted),
+                'unattempted_questions': 17 - attempted, 'generation_retries': 0})
+        if not (attempt / 'failure-hashes.json').exists():
+            write_new(attempt / 'failure-hashes.json', {p.relative_to(attempt).as_posix(): file_hash(p)
+                      for p in sorted(attempt.rglob('*')) if p.is_file() and p.name != 'status.json'})
         return 2
 
 
