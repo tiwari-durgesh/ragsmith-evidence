@@ -1,0 +1,380 @@
+{
+  "annotation_status": "provisional, single-annotator",
+  "denominators": {
+    "accepted_structured_generations": 10,
+    "development_questions": 17,
+    "generation_attempts": 17,
+    "generation_failure_questions": 7,
+    "generation_retries": 0,
+    "missing_requirements": 12,
+    "requirements": 34,
+    "supported_questions": 14,
+    "supported_requirements": 22
+  },
+  "evaluation_released": false,
+  "graded_limitations": {
+    "fiscal_quarter_requirements": 4,
+    "fiscal_quarter_returned_requirements": 0,
+    "prose_returned_requirements": 0,
+    "prose_supported_requirements": 4
+  },
+  "grid": [
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.0,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.1,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.2,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.3,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.4,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.5,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.6,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.7,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.8,
+      "unsafe_questions": 10
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.9,
+      "unsafe_questions": 4
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": true,
+      "macro_supported_coverage": 0.0,
+      "threshold": 1.0,
+      "unsafe_questions": 0
+    },
+    {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": true,
+      "macro_supported_coverage": 0.0,
+      "threshold": "always_abstain",
+      "unsafe_questions": 0
+    }
+  ],
+  "hashes": {
+    "author_labels": "a412ea55392017e89772258974c44d4bc2062fea3d061510682f7686dda8f74f",
+    "author_lock": "923a9d3db987d971ea7d8e1b01116144f8eb0f88124526f6b388c151dbcc3820",
+    "compatibility_freeze": "392bed27b869a3e5f232a56c12d4ae6a104cc2262123e35527bda71a6d951ee2",
+    "development_packet": "d3635294cd37dfd4f8fd5240a8182d6514d454554a43c9a9426bdcbf427cfc2f",
+    "original_run_marker_sha256": "d4cc5bdea2cbf51577055c0f8f153c815950d1fad352cc6f3268ca064275163c",
+    "private_hash_manifest_sha256": "15f70486c59ac4166bce1f2beaec9ec330926b407adc855aa1815f3e6af347c4",
+    "requirement_evidence": "ded9ed86176f66ff0e62b3fd6fe949fe883e2ce3d297287ff0f193b5908fcec6",
+    "threshold_receipt_sha256": "91b8bafc22a435d85e09d4feab40f4d572944c2a14455e21986f2f6cc85cf251",
+    "restart_run_claim_sha256": "d3ce635ccb7616d69e036c0b2584847e4bc1b2e3c01e346ea7ce1f50cf8c993f",
+    "private_aggregate_summary_sha256": "c1a388c571de625bfcc4cadc6d2c7d4f675bc3b3dc95fc02331cfcd91311128d",
+    "grid_file_sha256": "ca4d409aa70fd3c8d3bca568b30caebe0e698507560004ce2babf7dee8e7aa73",
+    "denominators_file_sha256": "d20646ebbb5c81ff0032985897bb9243eac35d05142994a36d95da0e5c657ae3",
+    "original_run_hash_manifest_sha256": "19e27bffc9fe0296795643ad4fce503b303081bc526c716374fd8fe162ee97e6",
+    "published_restart_plan_sha256": "5c11dd9e2cb1aab7b956f9ca2bba76a0c456771ad292ddef493ba5478e43e76b"
+  },
+  "policies": {
+    "confidence_threshold_abstainer": {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": true,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.0,
+      "unsafe_questions": 0
+    },
+    "graded_sufficiency": {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": true,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.0,
+      "unsafe_questions": 0
+    },
+    "never_abstain_retrieve_and_answer": {
+      "coverage_fraction": [
+        0,
+        1
+      ],
+      "feasible": false,
+      "macro_supported_coverage": 0.0,
+      "threshold": 0.0,
+      "unsafe_questions": 10
+    }
+  },
+  "status": "complete",
+  "tests": {
+    "failed": 0,
+    "passed": 809,
+    "rerun_during_restart": false,
+    "source": "hash-locked preparation suite",
+    "warnings": 1
+  },
+  "threshold": "always_abstain",
+  "report_kind": "aggregate-only verification of completed linked calibration restart",
+  "protocol_classification": "valid completed batch with registered always_abstain fallback; not an all-invalid or infrastructure-aborted batch",
+  "model_start_allowance_consumed": true,
+  "failure_categories": {
+    "classification": "primary recorded rejection reason; truncation is checked before parsing, so latent schema/citation faults in truncated outputs were not independently classified",
+    "truncation": 7,
+    "schema": 0,
+    "citation": 0,
+    "other": 0
+  },
+  "accepted_cases_only": {
+    "questions": 10,
+    "supported_questions": 8,
+    "supported_requirements": 12,
+    "grid": [
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.0,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.1,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.2,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.3,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.4,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.5,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.6,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.7,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.8,
+        "unsafe_questions": 10
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": false,
+        "macro_supported_coverage": 0.0,
+        "threshold": 0.9,
+        "unsafe_questions": 4
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": true,
+        "macro_supported_coverage": 0.0,
+        "threshold": 1.0,
+        "unsafe_questions": 0
+      },
+      {
+        "coverage_fraction": [
+          0,
+          1
+        ],
+        "feasible": true,
+        "macro_supported_coverage": 0.0,
+        "threshold": "always_abstain",
+        "unsafe_questions": 0
+      }
+    ],
+    "notice": "Accepted-subset macro coverage uses 8 supported questions and is zero at every threshold. This descriptive subset does not replace the registered 14-question coverage denominator or 17-question unsafe denominator."
+  },
+  "printed_failure_lines": {
+    "unique_failed_questions": 7,
+    "expected_warning_lines": 14,
+    "reason": "Each terminal cached failure logs once during initial processing and once during chosen-policy cache replay. Replay makes no completion request.",
+    "verification_scope": "Derived from preserved cache/results and the deployed two-pass logging code; a separate console transcript was not supplied."
+  },
+  "selection_explanation": "Every grid point has zero supported coverage. Thresholds 0.0 through 0.8 have 10 unsafe questions; 0.9 has 4, exceeding the cap of 1. Numeric 1.0 and always_abstain both have zero unsafe questions and zero coverage. The final preregistered higher-threshold tie-break ranks always_abstain above 1.0, selecting the sentinel.",
+  "verification": {
+    "threshold_receipt_payload_digest_valid": true,
+    "threshold_receipt_file_hash_valid": true,
+    "grid_and_denominators_match_receipt": true,
+    "saved_prediction_metrics_recomputed_without_inference": true,
+    "restart_manifest_files_verified": 142,
+    "receipt_private_files_verified": 141,
+    "generation_cache_records_verified": 17,
+    "generation_claims_verified": 17,
+    "current_locked_inputs_and_frozen_code_verified": true,
+    "original_run_manifest_files_verified": 126,
+    "original_incident_baseline_hashes_verified": 5,
+    "original_run_unchanged_against_recorded_hashes": true,
+    "src_tree": "3261c6087757b9f3d9aed1166e264de45ac4f479"
+  },
+  "protocol_options": [
+    "Retain the valid fallback and request a separately approved evaluation release; keep the original frozen design and disclose zero development coverage and generation failures.",
+    "Pause or conclude the narrower study descriptively without releasing evaluation.",
+    "If changing the answerer, decoder, scoring or rerunning development inference is desired, first obtain a new public amendment and authorization; no further restart is allowed under the current plan."
+  ],
+  "methods_limitations": [
+    "Provisional, single-annotator development results; no population safety or performance claims.",
+    "Failures remain in the registered 17-question unsafe and 14-question supported-coverage denominators.",
+    "Grammar-conditioning semantics of returned token probabilities remain unknown and unverified.",
+    "Graded sufficiency returned no supported prose requirements (0 of 4) and no fiscal-quarter requirements (0 of 4); no tuning or repairs were performed.",
+    "The original failed run and its rejected fallback are preserved and are not pooled with this batch."
+  ],
+  "post_run_tests": {
+    "passed": 809,
+    "failed": 0,
+    "warnings": 1,
+    "duration_seconds": 30.78,
+    "warning": "Existing Starlette/AnyIO deprecation warning.",
+    "initial_test_environment_issue": "Sandbox temporary-directory permissions prevented fixture setup. The initial run was interrupted, a stop-on-first-error check confirmed the cause, and the complete suite passed with normal temporary-directory access. No code changed."
+  }
+}
