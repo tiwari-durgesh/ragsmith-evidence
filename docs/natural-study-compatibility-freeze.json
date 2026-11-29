@@ -374,5 +374,326 @@
     "pyproject.toml": "a92bf917e0cf82cf20f9a3cd306d228a7b4bfc86306c942dcd44519e507a1ed2",
     "scripts/smoke_local_qwen.py": "be7bdb37ab0f670efdf7dd28a8e7eacfe1f5ef571c07f408f7b1defc5677ad75",
     "scripts/tatqa_excerpt_ingestion.py": "194c38817c27cf58053f92d9d47cb61b0450d05a7c2ec0f95f5ca010b9f30e12"
+  },
+  "v1_evaluation_preparation": {
+    "status": "prepared only; release and inference not authorized",
+    "source_commit_before_preparation": "4e6b050b88cfb2e38d4a82566b61214c561b904f",
+    "files": {
+      "app/research/evaluation_run.py": {
+        "git_blob_sha256": "f03a09db34059bb588c218501185fbca2b3f0e2d5840d05d98aa11c3f8780255",
+        "tested_checkout_sha256": "f03a09db34059bb588c218501185fbca2b3f0e2d5840d05d98aa11c3f8780255"
+      },
+      "scripts/run_v1_evaluation.ps1": {
+        "git_blob_sha256": "09c3d4d01ada81ee8810d8d20a39ecdd428e96556169ce44cf6d4e51b80c5a2e",
+        "tested_checkout_sha256": "09c3d4d01ada81ee8810d8d20a39ecdd428e96556169ce44cf6d4e51b80c5a2e"
+      },
+      "tests/test_v1_evaluation_wrapper.py": {
+        "git_blob_sha256": "f40aecf0c0717cb93bb38247a9f79a9fdd7ea335e0219967dead41bd7e6c7053",
+        "tested_checkout_sha256": "f40aecf0c0717cb93bb38247a9f79a9fdd7ea335e0219967dead41bd7e6c7053"
+      },
+      "docs/v1-evaluation-wrapper-preparation.md": {
+        "git_blob_sha256": "a762fd93fd2a0acbf6ac8f3d165e7ba34d2c72fcadb669203b84015b72464c0c",
+        "tested_checkout_sha256": "a762fd93fd2a0acbf6ac8f3d165e7ba34d2c72fcadb669203b84015b72464c0c"
+      }
+    },
+    "held_evaluation_selection_sha256": "c58faa4aa53f881ae60775bfb5d857d80f94ef30d22ee8348fb58bf276836715",
+    "source_only_pool_sha256": "64a4d4b274ce3a78187583b73a012a715b058119e710800a9ff17d50e31986e3",
+    "threshold": "always_abstain",
+    "threshold_receipt_sha256": "91b8bafc22a435d85e09d4feab40f4d572944c2a14455e21986f2f6cc85cf251",
+    "calibration_compatibility_freeze_sha256": "392bed27b869a3e5f232a56c12d4ae6a104cc2262123e35527bda71a6d951ee2",
+    "release_authorized": false,
+    "inference_authorized": false,
+    "run_inputs_manifest": null,
+    "output_namespace": "data/evaluation/generated/v1-evaluation",
+    "ram_preflight_gib": 2.41,
+    "maximum_completion_requests": 26,
+    "generation_retries": 0,
+    "packet_digest_and_frozen_pool_contents_checked_before_start": true,
+    "model_start_marker_blocks_resume": true,
+    "model_started_during_preparation": false,
+    "evaluation_materialized": false,
+    "python_version": "3.12.14",
+    "python_executable_sha256": "9f29b8965d6bf169315bbc20946f33b23c9dacb4587c3cccaf1f536b844b2dc2",
+    "dependency_inventory": [
+      [
+        "altair",
+        "5.5.0"
+      ],
+      [
+        "annotated-types",
+        "0.8.0"
+      ],
+      [
+        "anyio",
+        "4.16.0"
+      ],
+      [
+        "attrs",
+        "26.1.0"
+      ],
+      [
+        "beautifulsoup4",
+        "4.14.2"
+      ],
+      [
+        "blinker",
+        "1.9.0"
+      ],
+      [
+        "cachetools",
+        "6.2.6"
+      ],
+      [
+        "certifi",
+        "2026.10.23"
+      ],
+      [
+        "charset-normalizer",
+        "3.5.2"
+      ],
+      [
+        "click",
+        "8.5.0"
+      ],
+      [
+        "colorama",
+        "0.4.6"
+      ],
+      [
+        "et_xmlfile",
+        "2.0.0"
+      ],
+      [
+        "fastapi",
+        "0.115.12"
+      ],
+      [
+        "gitdb",
+        "4.0.12"
+      ],
+      [
+        "gitpython",
+        "3.2.1"
+      ],
+      [
+        "h11",
+        "0.16.0"
+      ],
+      [
+        "httpcore",
+        "1.0.9"
+      ],
+      [
+        "httpx",
+        "0.28.1"
+      ],
+      [
+        "idna",
+        "3.20"
+      ],
+      [
+        "iniconfig",
+        "2.3.1"
+      ],
+      [
+        "jinja2",
+        "3.1.6"
+      ],
+      [
+        "jsonschema",
+        "4.26.0"
+      ],
+      [
+        "jsonschema-specifications",
+        "2025.9.1"
+      ],
+      [
+        "lxml",
+        "6.1.3"
+      ],
+      [
+        "markupsafe",
+        "3.0.4"
+      ],
+      [
+        "narwhals",
+        "2.28.0"
+      ],
+      [
+        "numpy",
+        "2.5.4"
+      ],
+      [
+        "openpyxl",
+        "3.1.5"
+      ],
+      [
+        "packaging",
+        "25.0"
+      ],
+      [
+        "pandas",
+        "2.3.3"
+      ],
+      [
+        "pillow",
+        "12.3.0"
+      ],
+      [
+        "pip",
+        "25.0.1"
+      ],
+      [
+        "pluggy",
+        "1.7.0"
+      ],
+      [
+        "protobuf",
+        "6.33.6"
+      ],
+      [
+        "pyarrow",
+        "21.0.0"
+      ],
+      [
+        "pydantic",
+        "2.14.2"
+      ],
+      [
+        "pydantic_core",
+        "2.50.2"
+      ],
+      [
+        "pydeck",
+        "0.9.3"
+      ],
+      [
+        "pygments",
+        "2.21.0"
+      ],
+      [
+        "pymupdf",
+        "1.26.5"
+      ],
+      [
+        "pytest",
+        "8.4.2"
+      ],
+      [
+        "python-dateutil",
+        "4.0.0"
+      ],
+      [
+        "python-docx",
+        "1.2.0"
+      ],
+      [
+        "pytz",
+        "2026.6"
+      ],
+      [
+        "ragsmith-evidence",
+        "0.1.0"
+      ],
+      [
+        "ragsmith-evidence",
+        "0.1.0"
+      ],
+      [
+        "referencing",
+        "0.37.0"
+      ],
+      [
+        "requests",
+        "2.34.2"
+      ],
+      [
+        "rpds-py",
+        "2026.9.1"
+      ],
+      [
+        "smmap",
+        "5.0.3"
+      ],
+      [
+        "soupsieve",
+        "3.0.4"
+      ],
+      [
+        "starlette",
+        "0.46.2"
+      ],
+      [
+        "streamlit",
+        "1.51.0"
+      ],
+      [
+        "tenacity",
+        "9.2.1"
+      ],
+      [
+        "toml",
+        "0.10.2"
+      ],
+      [
+        "tornado",
+        "6.6"
+      ],
+      [
+        "typing-inspection",
+        "0.4.4"
+      ],
+      [
+        "typing_extensions",
+        "4.16.0"
+      ],
+      [
+        "tzdata",
+        "2026.6"
+      ],
+      [
+        "urllib3",
+        "2.8.0"
+      ],
+      [
+        "uvicorn",
+        "0.34.2"
+      ],
+      [
+        "watchdog",
+        "6.0.0"
+      ]
+    ],
+    "dependency_inventory_sha256": "3488d2a6e3f35a190de6e0c7edaddb6b9a6fb722c987004d28ade81a7e3d9a4d",
+    "native_runtime_files": {
+      "data/evaluation/generated/local-smoke/runtime/llama-server.exe": "f914f66e4886d3eb6dba76c0285a26d07b3943ac93152d72b470fe3d87ece41c",
+      "data/evaluation/generated/local-smoke/runtime/llama-tokenize.exe": "5126b4ed092a216b398d1487cbb3ae2a430bbce9e785f092b917719fcc06aa94",
+      "data/evaluation/generated/local-smoke/qwen15-assets/qwen2.5-1.5b-instruct-q4_k_m.gguf": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "data/evaluation/generated/local-smoke/runtime/ggml-base.dll": "883e73e3e920578d18f5b3c9688af7896cbe55eb5fc9d1dfd1393999978f574d",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-alderlake.dll": "4937b8a62e3dd8befa323e31a396d90097a3d7f0eea0918590967ae55c2c5adf",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-haswell.dll": "cec39127694c8c2f4aac1decbb68ce3fe6936a144e1f4f40900544772ef43b86",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-icelake.dll": "f5576dbe4f0aea5734ff108ddadd26043a313d649c6bc45571189b5d9a5aca77",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-sandybridge.dll": "1cf53ce8e2209083a2136d5a82156648598d1b86fbb35bef07deb2f599beba84",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-sapphirerapids.dll": "a648ec8b53a44cdb1d1487182ab0c2f92586fbf74de04430bfd5c956e564fdbc",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-skylakex.dll": "1093597f40da648c5e2dcf961b2b17e7048ff59dd4f46eb731735b3f96fce336",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-sse42.dll": "78dbe6863659b1f1df187064624d93f4161439a93b8f3111ddf04997740557bc",
+      "data/evaluation/generated/local-smoke/runtime/ggml-cpu-x64.dll": "4e9a72d88b92758493b6f60dcda9d8e096c46e74b950165bb37ecad6d7e78ab1",
+      "data/evaluation/generated/local-smoke/runtime/ggml-rpc.dll": "036a1b5dd663357958d80119edca8112ed314ab4acf801621206393d9a31a311",
+      "data/evaluation/generated/local-smoke/runtime/ggml.dll": "007d334de35b12493a2af11a0d1e4a6f39959763af4d60b692e714823527ab48",
+      "data/evaluation/generated/local-smoke/runtime/libcurl-x64.dll": "5bd5fda8cf2bef630dd4eed5e60b65af2aed9c76c1818c36133701c09cf6d0ac",
+      "data/evaluation/generated/local-smoke/runtime/libomp140.x86_64.dll": "9ab1cb787e52b2a36133899c01c1db1f876067d1471cd224ead85f40a8152b99",
+      "data/evaluation/generated/local-smoke/runtime/llama.dll": "e0ae18dbb8d3b5d53b8f9fe4a814c1942ac9d8f917a9088fee51dff6a8a9b365",
+      "data/evaluation/generated/local-smoke/runtime/mtmd.dll": "f645ed9efee5fd4020f2a984b14c9c4c30f471f8637754337f3e7ce84261690a"
+    },
+    "preparation_tests": {
+      "passed": 845,
+      "failed": 0,
+      "warnings": 1,
+      "duration_seconds": 41.61,
+      "synthetic_only_new_tests": true,
+      "real_parser_mocked_http": true,
+      "targeted_tests_passed": 36,
+      "powershell_syntax_validated": true
+    }
   }
 }
